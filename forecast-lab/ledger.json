@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "experiment": "Touchline",
+  "updated_at": "2026-12-21T20:50:17.337Z",
+  "strategies": [
+    {
+      "id": "venue",
+      "name": "Atlas",
+      "method": "Always predict the home team. A deliberately simple baseline."
+    },
+    {
+      "id": "table",
+      "name": "Signal",
+      "method": "Compare season points per match. Higher value wins; equal values predict a draw."
+    },
+    {
+      "id": "balance",
+      "name": "Compass",
+      "method": "Compare goal difference per match. If the absolute gap is at most 0.4, predict a draw; otherwise choose the stronger side."
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "epl-2026-12-26-avl-lee",
+      "league": "Premier League",
+      "home": "Aston Villa",
+      "away": "Leeds United",
+      "kickoff": "2026-12-26T12:30:00Z",
+      "published_at": "2026-12-21T20:50:17.338Z",
+      "data_as_of": "2026-12-19",
+      "source": "https://wheniskickoff.com/premier-league/",
+      "fixture_source": "https://www.premierleague.com/en/news/4713230",
+      "inputs": {
+        "home": {
+          "played": 15,
+          "points": 22,
+          "goal_difference": 4
+        },
+        "away": {
+          "played": 15,
+          "points": 24,
+          "goal_difference": 7
+        }
+      },
+      "predictions": {
+        "venue": "home",
+        "table": "away",
+        "balance": "draw"
+      },
+      "result": null
+    }
+  ]
+}
