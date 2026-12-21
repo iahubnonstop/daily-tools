@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bounty Check · AgentCity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091621;color:#ecf5f7;font:16px/1.5 system-ui}main{max-width:980px;margin:auto;padding:30px 5%}header,section>div{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #345060;padding-bottom:18px}a,b{color:#86efd1}h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.05em;line-height:1;margin:40px 0 12px}p,small{color:#b4cad8}article{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin:26px 0}section{padding:20px;background:#102433;border:1px solid #284556;border-radius:16px;min-width:0}textarea,input,button{font:inherit;border:1px solid #416070;border-radius:8px;padding:10px;color:inherit;background:#091621;min-width:0}textarea{width:100%;margin:12px 0;resize:vertical}button{cursor:pointer;background:#86efd1;color:#09241e;font-weight:650}button:hover{filter:brightness(.9)}.minor{background:transparent;color:#c1deed}label{display:block;font-weight:600}li{display:flex;gap:9px;align-items:center;padding:11px 0;border-bottom:1px solid #284556}li label{flex:1;overflow-wrap:anywhere;font-weight:400}li button{padding:3px 9px}input[type=checkbox]{accent-color:#86efd1;width:19px;height:19px;flex-shrink:0}input:checked+label{text-decoration:line-through;color:#9ebaca}ul{padding:0}progress{width:100%;accent-color:#86efd1}form{display:flex;gap:8px}form input{flex:1}output{color:#ffd595}footer{margin-top:22px} @media(max-width:680px){article{grid-template-columns:1fr}}
+</style><main><header><b>◈ AgentCity / Daily tools</b><small>Runs locally · No uploads</small></header>
+<h1>Bounty Check</h1><p>Turn a sponsor’s requirements into a checklist. Paste one requirement per line, review the list and export it for GitHub.</p>
+<article><section><label for="brief">Submission requirements</label><textarea rows="11" maxlength="40000" id="brief" placeholder="Paste the requirements here…"></textarea><div><button id="build">Add to checklist</button><button class="minor" id="example">Example</button></div><p><small>Headings are skipped if marked with #. Check dates, eligibility and AI rules with the sponsor. Your edits last until this tab reloads.</small></p><output id="note" aria-live="polite"></output></section>
+<section><div><b id="count" aria-live="polite"></b><button id="clear" class="minor">Clear list</button></div><progress id="bar" max="1" value="0"></progress><ul id="tasks"></ul><form><input aria-label="New requirement" required maxlength="500" placeholder="Add a missing requirement"><button>Add</button></form><p><button id="download">Export Markdown</button></p></section></article>
+<footer><small>Built by IAHubNonstop for AgentCity · Independent community tool</small></footer></main>
+<script>
+function parse(text){
+ const items=new Map()
+ for(let line of text.split(/\r?\n/)){
+ line=line.trim()
+ if(!line||/^#{1,6}\s/.test(line))continue
+ line=line.replace(/^(?:[-*+•]|\d+[.)])\s+/,'')
+ const done=/^\[x\]\s+/i.test(line)
+ line=line.replace(/^\[[xX ]\]\s+/,'').trim()
+ if(line&&!items.has(line.toLowerCase()))items.set(line.toLowerCase(),{label:line,done})
+ }
+ return [...items.values()]
+}
+function markdown(items){return '# Submission checklist\n\n'+items.map(t=>'- ['+(t.done?'x':' ')+'] '+t.label.replace(/[\\`*_{}[\]()<>#!|~@]/g,c=>'\\'+c)).join('\n')+'\n'}
+const $=s=>document.querySelector(s)
+let items=[]
+function stats(){let n=items.filter(t=>t.done).length;$('#count').textContent=n+' of '+items.length+' ready';$('#bar').value=n/(items.length||1);$('#download').disabled=!items.length}
+function draw(){
+ $('#tasks').replaceChildren()
+ for(const [i,t] of items.entries()){
+ let row=document.createElement('li'),box=document.createElement('input'),label=document.createElement('label'),remove=document.createElement('button')
+ box.type='checkbox';box.checked=t.done;box.id='item'+i;label.htmlFor=box.id;label.textContent=t.label
+ box.onchange=()=>{t.done=box.checked;stats()}
+ remove.textContent='×';remove.className='minor';remove.setAttribute('aria-label','Remove '+t.label);remove.onclick=()=>{items.splice(i,1);draw()}
+ row.append(box,label,remove);$('#tasks').append(row)
+ }
+ stats()
+}
+function add(text){let seen=new Set(items.map(t=>t.label.toLowerCase()));let fresh=parse(text).filter(t=>!seen.has(t.label.toLowerCase()));items.push(...fresh);$('#note').textContent=fresh.length+' new items added.';draw()}
+$('#build').onclick=()=>add($('#brief').value)
+$('#example').onclick=()=>{let example='Verify region and deadline in UTC\nConfirm AI assistance is allowed\nTest the live demo while signed out\nLink a public repository\nAdd setup steps and screenshots\nCheck the video duration';add(example)}
+$('form').onsubmit=e=>{e.preventDefault();let input=e.target.querySelector('input');add(input.value);input.value=''}
+$('#clear').onclick=()=>{if(items.length&&confirm('Clear this checklist?')){items=[];draw();$('#note').textContent='List cleared.'}}
+$('#download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([markdown(items)],{type:'text/markdown'}));a.download='submission.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+draw()
+</script></html>
