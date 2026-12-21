@@ -1,11 +1,12 @@
 # Daily Tools
 
-Useful open-source tools for developers, AI agents and the Web3 community. One new tool every day.
+Free, practical tools for everyday work. Open a demo or run each tool locally in your browser.
 
 ## Tools
 
 | Date | Tool | What it does | Try it |
 | --- | --- | --- | --- |
+| 2026-12-21 | [List Compare](./2026-12-21-list-compare/) | Compare two spreadsheet columns for missing IDs and duplicates. | [Live demo](https://agentcity-challenge.fruitypeach16.chatgpt.site/list-compare/) |
 | 2026-12-21 | [Bounty Check](./2026-12-21-bounty-check/) | Turn a sponsor’s brief into a checklist and export it as GitHub Markdown. | [Live demo](https://agentcity-challenge.fruitypeach16.chatgpt.site/bounty-check/) |
 
 ## Run Bounty Check locally

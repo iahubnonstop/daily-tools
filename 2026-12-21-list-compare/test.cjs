@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict')
+const script=require('node:fs').readFileSync(__dirname+'/index.html','utf8').split('<script>')[1].split('</script>')[0]
+new Function(script)
+const compare=new Function(script.split('const $=')[0]+';return compare')()
+assert.deepEqual(compare(' 01\r\n02\n03\n03\n','01\n04\n04').sets,[['02','03'],['04'],['01'],['03'],['04']])
+assert.deepEqual(compare('A\na','a',true).sets,[[],[],['A'],['A'],[]])
+assert.deepEqual(compare('A','a').sets[0],['A'])
+assert.deepEqual(compare('  \n','').rows,[0,0])
+assert.throws(()=>compare('A\tB',''))
+assert.deepEqual(compare('001','1').sets[2],[])
+assert.deepEqual(compare('INV-001\nINV-002\nINV-003\nINV-004\nINV-004','INV-001\nINV-003\nINV-005').sets[0],['INV-002','INV-004'])
+console.log('7 checks passed')

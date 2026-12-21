@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>List Compare · Daily Tools</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#152842;font:16px/1.5 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:28px 5%}header,.row,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{border-bottom:1px solid #d5deea;padding-bottom:18px}b,a{color:#155955}h1{font-size:clamp(34px,6vw,54px);line-height:1;letter-spacing:-.05em;margin:28px 0 10px}p,small{color:#506078}p{margin:6px 0 18px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}textarea,button,section{border:1px solid #cbd6e1;background:white;border-radius:12px;color:inherit;font:inherit}textarea{width:100%;margin-top:7px;resize:vertical;display:block;padding:14px;font:15px/1.55 monospace}label{font-weight:600}button{padding:9px 14px;font-weight:600;cursor:pointer;font-size:15px}button:hover{border-color:#16665c}button:disabled{opacity:.5;cursor:default}input{accent-color:#13655a;width:17px;height:17px;vertical-align:middle}section{margin:20px 0;padding:18px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.tabs button{border:0;background:#edf2f7}.tabs button[aria-pressed=true],#copy{color:white;background:#12675d}#result{background:#f8fafc;margin:12px 0}output{color:#125d55}footer{font-size:14px}@media(max-width:600px){.cols{grid-template-columns:1fr}textarea{height:120px}section{padding:12px}button{font-size:14px;padding:8px}}
+</style>
+<main><header><b>AgentCity / Daily Tools</b><small>Processed in this tab · No uploads</small></header>
+<h1>List Compare</h1><p>Paste two spreadsheet columns, one value per line without headers. Find what’s missing, shared or repeated.</p>
+<div class="row"><button id="sample">Try invoice example</button><button id="clear">Clear both lists</button></div>
+<div class="cols"><label>List A · <span id="na">0</span> rows<textarea id="a" rows="6" spellcheck="false" placeholder="Issued invoice IDs"></textarea></label><label>List B · <span id="nb">0</span> rows<textarea id="b" rows="6" spellcheck="false" placeholder="Paid invoice IDs"></textarea></label></div>
+<div class="row"><label><input id="fold" type="checkbox"> Ignore uppercase and lowercase</label><small>Blank lines and outer spaces are ignored.</small></div>
+<section><div class="tabs" id="tabs"></div><label id="explain" for="result"></label><textarea rows="5" readonly id="result" spellcheck="false" placeholder="No matching values"></textarea>
+<div class="row"><div><button id="copy">Copy values</button> <button id="save">Save .txt</button></div><output aria-live="polite" id="status"></output></div></section>
+<p>Each result lists unique values once. Repeats show IDs occurring at least twice in the same list. Leading zeros are preserved. Compare IDs only, not payment amounts.</p>
+<footer><span>Daily Tools · IAHubNonstop</span><a href="https://github.com/iahubnonstop/daily-tools">Source on GitHub</a></footer></main>
+<script>
+function compare(a,b,fold=false){
+ function read(raw){
+ let map=new Map(),rows=0
+ for(let value of raw.split(/\r\n?|\n/)){
+ value=value.trim();if(!value)continue
+ if(value.includes('\t'))throw Error('Paste a single column in each list.')
+ rows++;let key=fold?value.toLowerCase():value
+ if(map.has(key))map.get(key).count++;else map.set(key,{value,count:1})
+ }
+ return {map,rows}
+ }
+ let x=read(a),y=read(b)
+ function pick(src,test){return [...src.map].filter(([k,v])=>test(k,v.count)).map(([,v])=>v.value)}
+ return {rows:[x.rows,y.rows],sets:[pick(x,k=>!y.map.has(k)),pick(y,k=>!x.map.has(k)),pick(x,k=>y.map.has(k)),pick(x,(_,n)=>n>1),pick(y,(_,n)=>n>1)]}
+}
+const $=id=>document.getElementById(id)
+const labels=['Only A','Only B','In both','Repeats in A','Repeats in B'],notes=['In A but missing from B','In B but missing from A','Found in both lists','Repeated within A','Repeated within B']
+let selected=0
+const buttons=labels.map((s,i)=>{const btn=document.createElement('button');btn.onclick=()=>{selected=i;render()};$('tabs').append(btn);return btn})
+function render(){
+ let data
+ $('status').textContent=''
+ try{data=compare($('a').value,$('b').value,$('fold').checked)}catch(e){$('status').textContent=e.message;data=compare('','')}
+ $('na').textContent=data.rows[0];$('nb').textContent=data.rows[1]
+ buttons.forEach((b,i)=>{b.textContent=labels[i]+' · '+data.sets[i].length;b.setAttribute('aria-pressed',String(i===selected))})
+ $('result').value=data.sets[selected].join('\n');$('explain').textContent=notes[selected]
+ $('copy').disabled=$('save').disabled=!$('result').value
+}
+for(const id of ['a','b','fold'])$(id).oninput=render
+function replace(a,b){if(($('a').value||$('b').value)&&!confirm('Replace both lists?'))return;$('a').value=a;$('b').value=b;selected=0;render()}
+$('sample').onclick=()=>replace('INV-001\nINV-002\nINV-003\nINV-004\nINV-004','INV-001\nINV-003\nINV-005')
+$('clear').onclick=()=>replace('','')
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('result').value);$('status').textContent='Copied'}catch{$('result').select();$('status').textContent='Use your device’s Copy command.'}}
+$('save').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([$('result').value],{type:'text/plain;charset=utf-8'}));link.download=labels[selected]+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)}
+render()
+</script></html>
