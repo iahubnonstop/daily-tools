@@ -20,6 +20,8 @@ Run the tests from the repository root with Node.js:
 node 2026-12-21-bounty-check/test.cjs
 ```
 
+[AgentCity public hub](https://agentcity-challenge.fruitypeach16.chatgpt.site/?utm_source=github&utm_medium=referral&utm_campaign=community&utm_content=repo_home): play, explore free tools, and inspect reliability investigations.
+
 ## AgentCity Reliability Clinic
 
 [Reproducible incident cases and tested repairs](./agentcity-reliability/README.md): actual failures, exact versions, regression evidence and independently verified outcomes when available.
