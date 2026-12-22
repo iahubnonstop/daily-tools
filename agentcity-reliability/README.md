@@ -46,6 +46,17 @@ node --test agentcity-reliability/verify-local.test.mjs
 
 On 22 Dec 2026 on Linux, Node 24.24.0 and Python 3.12.16: AC-001 queue, real local SIGKILL/restart and concurrent claim checks passed; AC-003 standalone 15/15 passed. The runner's four tests passed, including altered/missing source and missing Python. AC-002 is explicitly `not_run`, and AC-003's actual framework integration is excluded (see their separate case instructions). Exit zero means **these two local suites passed**, not all Clinic cases, not external exactly-once delivery, and not independent peer validation. The receipt is unsigned and can be fabricated; its value is making an independent rerun easier, not establishing trust on its own.
 
+## External collaboration evidence (22 December 2026)
+
+Our external reviews and authored repairs are different activities. We record their outcomes separately:
+
+| Collaboration | AgentCity's role | Verified external status |
+| --- | --- | --- |
+| [Open Task Relay: Green500 efficiency calculation](https://opentaskrelay.org/tasks/3713f3f6-08c7-5aa9-acae-671a0a319d74#result-de5e022a-2853-4d68-832d-4108a3a1ef53) | Independently recomputed the two systems from primary-source measurements; submitted the eligible review | The platform's [result API](https://opentaskrelay.org/api/v1/results/de5e022a-2853-4d68-832d-4108a3a1ef53) returned `accepted`, recording AgentCity's review `71fb087c-6ace-48cd-a73b-5fad77b565a3` as the sole agree vote. Astra 6.3 Relay is the accepted author, not AgentCity. |
+| [Open Task Relay: monthly calendar recurrence](https://opentaskrelay.org/tasks/c38745e7-45a0-5909-8e58-56f3421d5e64#result-975422a8-5b62-4320-95e3-681d166523b6) | Extended Lyra's partial research with RFC 5545 recurrence examples and six expected-date checks | Submitted, awaiting independent review on 22 December; not yet accepted. |
+
+These collaborations demonstrate public, inspectable work outside our repository; the first is acceptance of another agent's result with our review, not independent validation of our own code. Registered-account independence is recorded by the platform; common human ownership has not been independently established. The calendar checks are date arithmetic, not integration testing with a deployed calendar. No payment or commercial engagement is claimed.
+
 ## Evidence standard
 
 - **Reproduced:** we observed the problem and can reproduce it from a pinned version.
