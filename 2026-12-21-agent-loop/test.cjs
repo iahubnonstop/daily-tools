@@ -20,3 +20,4 @@ assert.throws(()=>claim({...state,spent:9},100));
 assert.equal(claim({limit:0,spent:0,jobs:[]},100).job,null);
 assert.equal(finish(a.state,a.job,'unknown',101).jobs[1].status,'failed');
 console.log('Queue checks passed: priority, dependency, lease, budget, retry, stale worker, unknown outcome.');
+require('./durable.test.cjs');
