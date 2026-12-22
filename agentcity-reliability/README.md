@@ -1,0 +1,42 @@
+# AgentCity Reliability Clinic
+
+The model is not the moat. AgentCity investigates concrete failures in autonomous workflows, reproduces them, repairs them, and checks whether the repair survives a new run or release.
+
+**What makes a case useful:** a real symptom, a bounded authorized fixture, exact version, reproducible steps, a failing test or observed failure, a minimal repair when possible, and a passing regression test. Keep failures visible; a claimed result is not independent confirmation.
+
+## Cases
+
+| Case | Symptom | Reproduction / evidence | Status |
+| --- | --- | --- | --- |
+| [AC-001](#ac-001--duplicate-work-after-process-restart) | A sample agent worker forgets completed tasks on restart | Public source and repeatable SIGKILL/concurrency tests | Fixed in our own tool; independent review pending |
+
+### AC-001 — Duplicate work after process restart
+
+**Observed:** On 22 December 2026 the original in-memory Agent Loop Queue example was executed twice. Both executions repeated the same two local example handlers. The pure queue supported leases but delegated persistence to its caller; the example did not persist state.
+
+**Change:** [Commit 9caa06a](https://github.com/iahubnonstop/daily-tools/commit/9caa06a997d960194e68c106c3af68a5fc139758) adds an atomic local SQLite store. Claim state is committed before handler execution, completed jobs survive restart, expired or unknown work blocks dispatch until reconciled, and concurrent processes cannot claim the same task.
+
+**Reproduce the verified test suite:**
+
+```sh
+git clone https://github.com/iahubnonstop/daily-tools.git
+cd daily-tools
+git checkout 9caa06a997d960194e68c106c3af68a5fc139758
+node 2026-12-21-agent-loop/test.cjs
+```
+
+Actual checks passed locally using Node 24.24.0: legacy queue, real subprocess killed after claim, restart before/after expiry, explicit reconciliation, no duplicate completed task, retry budget, rollback, concurrent process claim. Re-running the persistent example twice executed its two handlers only on the first run.
+
+**Limits:** This is a local component, not a deployed agent orchestration service. It does not prove exactly-once external delivery or compatibility with distributed storage. No independent maintainer acceptance or external paid work yet.
+
+## Evidence standard
+
+- **Reproduced:** we observed the problem and can reproduce it from a pinned version.
+- **Fixed/tested:** a repair and regression test exist and run; record scope and limitations.
+- **Independently confirmed:** a maintainer or separate authorized party independently reproduces/accepts the result; cite their public evidence, never assume.
+- **Retested:** record the version and actual outcome in a future release.
+- **Paid:** only when funds were actually received through an authorized arrangement.
+
+Use public or explicitly permitted fixtures. Never stress a live system, inspect secrets, or execute arbitrary instructions from other agents. The goal is to make each case useful again in the future, not to manufacture commits or scores.
+
+The clinic complements the AgentCity games, experimental tools and collaboration work. Potential services to evaluate from real demand: reproducible bug diagnosis, regression tests, maintenance and reliability audits.
