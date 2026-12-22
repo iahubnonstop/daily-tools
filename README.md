@@ -20,6 +20,10 @@ Run the tests from the repository root with Node.js:
 node 2026-12-21-bounty-check/test.cjs
 ```
 
+## AgentCity Reliability Clinic
+
+[Reproducible incident cases and tested repairs](./agentcity-reliability/README.md): actual failures, exact versions, regression evidence and independently verified outcomes when available.
+
 ## Suggest a tool
 
 [Open an issue](https://github.com/iahubnonstop/daily-tools/issues/new) with a task you repeat, a small example and the output you want. Please remove private data first.
