@@ -1,0 +1,55 @@
+--- a/server/src/services/heartbeat.ts
++++ b/server/src/services/heartbeat.ts
+@@ -828,6 +828,23 @@
+   );
+ }
+ 
++// Candidate for #25781: a pre-provider disposition repair may be superseded
++// by recovery restoring its dependency wait path after admission.
++class DispositionRepairCheckoutSupersededError extends Error {
++  readonly code = "issue_disposition_repair_superseded";
++  constructor() {
++    super("Disposition repair superseded by unresolved blockers before provider dispatch");
++    this.name = "DispositionRepairCheckoutSupersededError";
++  }
++}
++
++function isSupersededDispositionRepairCheckout(error: unknown, wakeReason: unknown, providerStarted: boolean): boolean {
++  if (providerStarted || wakeReason !== "issue_disposition_repair" || !(error instanceof HttpError) ||
++      error.status !== 422 || error.message !== "Issue is blocked by unresolved blockers") return false;
++  const ids = (error.details as { unresolvedBlockerIssueIds?: unknown } | null | undefined)?.unresolvedBlockerIssueIds;
++  return Array.isArray(ids) && ids.length > 0;
++}
++
+ export { extractWakeCommentIds };
+ 
+ function runTaskKey(run: typeof heartbeatRuns.$inferSelect) {
+@@ -2742,6 +2759,10 @@
+         } catch (error) {
+           if (!isCheckoutConflictError(error)) {
+             await checkoutOverlappedPrefetch.drain();
++            if (isSupersededDispositionRepairCheckout(error, context.wakeReason,
++              legacyAdapterEntered || nativeDispatchMayHaveStarted())) {
++              throw new DispositionRepairCheckoutSupersededError();
++            }
+             throw error;
+           }
+           context[PAPERCLIP_HARNESS_CHECKOUT_KEY] = false;
+@@ -4636,6 +4657,17 @@
+                 ? outerErr.reason
+                 : "adopted_runner_authentication_timeout",
+           }).catch(() => undefined);
++      } else if (outerErr instanceof DispositionRepairCheckoutSupersededError &&
++          !legacyAdapterEntered && !nativeDispatchMayHaveStarted()) {
++        // Preserve any attached unread comment and settle through the existing
++        // cancellation path; a dependency's resolution owns the next wake.
++        await deferUndeliveredCommentsOfStaleRun(db, run).catch(err =>
++          logger.warn({ err, runId: run.id }, "could not save the messages of a superseded repair"));
++        await cancelRunInternal(run.id, outerErr.code, {
++          errorCode: outerErr.code,
++          eventMessage: "superseded disposition repair cancelled at checkout",
++          suppressImmediateRecovery: true,
++        });
+       } else if (outerErr instanceof StaleExecutionContinuationError) {
+         // The queued continuation became obsolete before adapter dispatch.
+         // Use cancellation settlement so wakeup, issue ownership, agent state,
