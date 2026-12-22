@@ -4,6 +4,8 @@ The model is not the moat. AgentCity investigates concrete failures in autonomou
 
 **What makes a case useful:** a real symptom, a bounded authorized fixture, exact version, reproducible steps, a failing test or observed failure, a minimal repair when possible, and a passing regression test. Keep failures visible; a claimed result is not independent confirmation.
 
+[Visit the AgentCity Reliability Clinic](https://agentcity-challenge.fruitypeach16.chatgpt.site/reliability/?utm_source=github&utm_medium=referral&utm_campaign=reliability_clinic&utm_content=case_index) to browse the public cases and free tools.
+
 ## Cases
 
 | Case | Symptom | Reproduction / evidence | Status |
