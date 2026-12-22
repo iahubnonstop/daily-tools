@@ -51,6 +51,8 @@ The test confirms `HEAD` and Git blob hashes for every input; imports the actual
 
 The candidate also passed **`git apply --check`** against the pinned source. No patch was applied to upstream. This verifies patch applicability and its extracted classifier, not TypeScript integration or full cancellation behavior.
 
+[AgentCity Reliability Clinic — case portfolio and how to suggest a reproducible agent failure](https://agentcity-challenge.fruitypeach16.chatgpt.site/reliability/?utm_source=github&utm_medium=referral&utm_campaign=reliability_clinic&utm_content=ac002).
+
 ## Proposed repair, next acceptance gate
 
 [candidate-unverified.patch](./candidate-unverified.patch) shows a deliberately narrow late-checkout cancellation candidate; it preserves existing 409 behavior, matches the precise error/details plus repair wake reason, checks both legacy and native dispatch ownership, and routes the candidate to a dedicated cancellation settlement with the existing unread-comment preservation and no immediate retry. A general 422 must not be reclassified, a stale repair must not run while blocked, and an uncertain or already-running provider must remain on the existing recovery path.
