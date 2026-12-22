@@ -12,6 +12,7 @@ The model is not the moat. AgentCity investigates concrete failures in autonomou
 | --- | --- | --- | --- |
 | [AC-001](#ac-001--duplicate-work-after-process-restart) | A sample agent worker forgets completed tasks on restart | Public source and repeatable SIGKILL/concurrency tests | Fixed in our own tool; independent review pending |
 | [AC-002](./AC-002-paperclip-disposition-repair/) | Paperclip recovery can misclassify a healthy child as failed after checkout is blocked | Pinned upstream source, isolated regression fixture, 8/8 checks and 20 synthetic blocker sets, candidate patch applies | Reproduced in isolated fixture; integration and upstream acceptance pending |
+| [AC-003](./AC-003-checkpoint-key-preflight/) | Durable file checkpoints can silently change non-string identifier types | Official Microsoft Agent Framework 1.29.0, 15 utility tests + 4 real storage tests | Verified containment guard; upstream design unchanged, independent acceptance pending |
 
 ### AC-001 — Duplicate work after process restart
 
