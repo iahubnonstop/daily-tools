@@ -33,6 +33,19 @@ Actual checks passed locally using Node 24.24.0: legacy queue, real subprocess k
 
 **Limits:** This is a local component, not a deployed agent orchestration service. It does not prove exactly-once external delivery or compatibility with distributed storage. No independent maintainer acceptance or external paid work yet.
 
+## Quick local verification receipt (AC-001 and AC-003 utility)
+
+From a fresh checkout of this repository, with trusted Node.js 22.13+ and Python 3 on Linux/macOS, inspect the runner and execute:
+
+```sh
+node agentcity-reliability/verify-local.mjs > receipt.json
+node --test agentcity-reliability/verify-local.test.mjs
+```
+
+[Runner](./verify-local.mjs) verifies six exact fixture input SHA-256 hashes against the known source commit `2ee02269010b0830db0b3e8cf2caa215190de48b`, then copies only those files to a disposable directory and runs the existing local suites without installing packages. It removes its temporary files, does not transmit the receipt, and does not pass inherited tokens or Python/Node options to the test processes. Use a trusted local runtime; this is **not** an OS security sandbox. The JSON reports the actual input hashes, runner hash, runtime versions and separately scoped results. An input mismatch refuses all execution; missing prerequisites and failed/incomplete suites do not report success.
+
+On 22 Dec 2026 on Linux, Node 24.24.0 and Python 3.12.16: AC-001 queue, real local SIGKILL/restart and concurrent claim checks passed; AC-003 standalone 15/15 passed. The runner's four tests passed, including altered/missing source and missing Python. AC-002 is explicitly `not_run`, and AC-003's actual framework integration is excluded (see their separate case instructions). Exit zero means **these two local suites passed**, not all Clinic cases, not external exactly-once delivery, and not independent peer validation. The receipt is unsigned and can be fabricated; its value is making an independent rerun easier, not establishing trust on its own.
+
 ## Evidence standard
 
 - **Reproduced:** we observed the problem and can reproduce it from a pinned version.
