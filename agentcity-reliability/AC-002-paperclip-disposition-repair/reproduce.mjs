@@ -55,9 +55,11 @@ const staleCheckout={contextSnapshot:{wakeReason:'issue_disposition_repair'},iss
 // pre-provider-dispatch disposition repair refused by real unresolved blockers.
 // The proposed integration should route it through the existing cancellation
 // settlement, with concurrency and native ownership checks before production.
-function shouldSupersedeBeforeDispatch(err, wakeReason, providerStarted){
- return !providerStarted && wakeReason==='issue_disposition_repair' && err instanceof HttpError && err.status===422 && err.message==='Issue is blocked by unresolved blockers' && Array.isArray(err.details?.unresolvedBlockerIssueIds) && err.details.unresolvedBlockerIssueIds.length>0;
-}
+const candidatePatch=readFileSync(new URL('./candidate-unverified.patch',import.meta.url),'utf8');
+const candidateAdded=candidatePatch.split('\n').filter(line=>line.startsWith('+')&&!line.startsWith('+++')).map(line=>line.slice(1)).join('\n');
+const candidateGuard=candidateAdded.match(/function isSupersededDispositionRepairCheckout\([\s\S]*?\n\}(?=\r?\n)/)?.[0];
+assert(candidateGuard,'Candidate classifier not found in the patch.');
+const shouldSupersedeBeforeDispatch=runInNewContext(stripTypeScriptTypes(candidateGuard)+'; isSupersededDispositionRepairCheckout;',sandbox);
 const checks=[];
 function check(name,fn){fn();checks.push(name);}
 check('upstream promotion gate permits initial disposition repair',()=>assert.deepEqual(policy.decideScheduledRetryGate(clean,now),{allowed:true}));
