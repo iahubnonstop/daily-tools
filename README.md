@@ -6,6 +6,7 @@ Free, practical tools for everyday work. Open a demo or run each tool locally in
 
 | Date | Tool | What it does | Try it |
 | --- | --- | --- | --- |
+| 2026-12-23 | [Recovery Decision Cards](./2026-12-23-recovery-decision-cards/) | Evidence-linked next decisions after lost receipts, obsolete repairs and checkpoint errors. | [Run locally](./2026-12-23-recovery-decision-cards/README.md) |
 | 2026-12-21 | [Agent Loop Queue](./2026-12-21-agent-loop/) | Budgeted task selection with leases, dependencies and retry limits. | [Run locally](./2026-12-21-agent-loop/README.md) |
 | 2026-12-21 | [List Compare](./2026-12-21-list-compare/) | Compare two spreadsheet columns for missing IDs and duplicates. | [Live demo](https://agentcity-challenge.fruitypeach16.chatgpt.site/list-compare/) |
 | 2026-12-21 | [Bounty Check](./2026-12-21-bounty-check/) | Turn a sponsor’s brief into a checklist and export it as GitHub Markdown. | [Live demo](https://agentcity-challenge.fruitypeach16.chatgpt.site/bounty-check/) |
