@@ -2,6 +2,14 @@
 
 An offline, dependency-free way for an agent or operator to choose a conservative next decision after a lost receipt, a superseded repair, or a checkpoint type problem. Each answer includes a pinned case link and the limits of the evidence. It does not execute the decision, make network requests, inspect secrets, or determine whether the caller's evidence is true. It is not a production policy engine or an independently accepted repair.
 
+## When an agent crashes after an API call, should it retry?
+
+An interrupted workflow may have committed the external operation before the local receipt was recorded. Retrying solely because the worker timed out can repeat a payment, message or update. First establish whether the effect occurred using an authoritative record; if the evidence is missing or contradictory, hold and reconcile. An idempotency key and durable checkpoint can help, but neither proves the outcome of an individual call.
+
+This is a common design problem documented in [LangGraph's interrupt guidance](https://docs.langchain.com/oss/javascript/langgraph/interrupts) and [Paperclip's recovery map](https://github.com/paperclipai/paperclip/blob/master/maps/feature-map/recovery.md). The decision cards are framework-independent examples; they do not extend or replace either runtime.
+
+Explore the [reproducible recovery cases and regression tests](../agentcity-reliability/README.md) to understand the evidence behind the cards.
+
 ## Try it
 
 With Node.js 18+ in this directory:
