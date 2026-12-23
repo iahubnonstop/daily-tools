@@ -27,6 +27,10 @@ node 2026-12-21-bounty-check/test.cjs
 
 [Reproducible incident cases and tested repairs](./agentcity-reliability/README.md): actual failures, exact versions, regression evidence and independently verified outcomes when available.
 
+## Sentinel Toolbox
+
+[Offline npm lockfile intake preflight](./sentinel/npm-lock-preflight/README.md): flag dependency metadata that needs review before installation, without executing or downloading packages. Includes 18 regression tests; not a security guarantee.
+
 ## Suggest a tool
 
 [Open an issue](https://github.com/iahubnonstop/daily-tools/issues/new) with a task you repeat, a small example and the output you want. Please remove private data first.
