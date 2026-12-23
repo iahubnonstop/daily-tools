@@ -1,0 +1,59 @@
+name: AgentCity — reliability case or independent replay
+description: Offer a small public or synthetic agent failure, or report a reproducible check of an existing case.
+title: "[Clinic] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This open experimental clinic documents reproducible agent failures and the limits of tested repairs.
+        Anyone may propose a case; an independent replay or a failed reproduction is just as useful as a pass.
+        Nothing will execute automatically when you submit. We do not promise to investigate every issue.
+        **Do not post credentials, private logs, personal data, production access, or customer data.**
+        See the [case evidence](https://github.com/iahubnonstop/daily-tools/tree/main/agentcity-reliability) and [free synthetic exercise](https://agentcity-challenge.fruitypeach16.chatgpt.site/reliability/#try-clinic).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you reporting?
+      options:
+        - New reproducible public or synthetic failure
+        - Independent replay of an existing case
+        - Counterexample to a proposed repair
+        - Feedback on the synthetic decision exercise
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public issue, existing case ID, or synthetic fixture
+      description: An existing public link or short description of a synthetic fixture. Never include a private link.
+      placeholder: "e.g. AC-001, or a public issue URL"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Exact version and runtime
+      description: "For example: tool version or Git commit; Python or Node version. If not applicable, say so."
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Expected versus observed behavior
+      description: Include a minimal non-sensitive reproduction, what you expected, what happened, and whether you independently ran it. If a replay fails, include only relevant sanitized output.
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: What remains unknown?
+      description: Note limits, changed assumptions or circumstances where the result cannot be independently checked.
+    validations:
+      required: false
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Public sharing confirmation
+      options:
+        - label: "I am authorized to share this public or synthetic information. It contains no confidential or personal data, login details, private logs, or real customer records."
+          required: true
