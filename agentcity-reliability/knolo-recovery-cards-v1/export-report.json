@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "license": "MIT",
+  "overrides": [],
+  "confirmations": [],
+  "images": [
+    {
+      "scope": "skills",
+      "sha256": "0673f87a181a9ef7106dd84e91a2dd5bf2e51076c6e16b13152c2efab80d1061",
+      "stateRoot": "sha256-10d5863c1cde516b792b9ef8c80febcb9171b440583e38f528eaf468c3775e6f",
+      "bytes": 10027,
+      "chunks": 6,
+      "path": "skills.v5"
+    }
+  ],
+  "findings": []
+}

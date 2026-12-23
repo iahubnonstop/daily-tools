@@ -1,0 +1,118 @@
+{
+  "imageSha256": "0673f87a181a9ef7106dd84e91a2dd5bf2e51076c6e16b13152c2efab80d1061",
+  "stateRoot": "sha256-10d5863c1cde516b792b9ef8c80febcb9171b440583e38f528eaf468c3775e6f",
+  "sourceDigest": "d85d96db4e95922d71a623327bd6c750430bdcc13aa5f52bf39a6a5b6d847c99",
+  "queries": [
+    {
+      "query": "reconcile before retry lost receipt after crash",
+      "expected": "AC-R1",
+      "mustInclude": "not proof of no external effect",
+      "source": "source: skills/reconcile-before-retry/SKILL.md",
+      "locator": "locator: lines 6-23",
+      "match": "partial",
+      "receiptId": "qr_298d13e2e8bb44adaff2aed4"
+    },
+    {
+      "query": "superseded repair checkout dependencies recovered",
+      "expected": "AC-R2",
+      "mustInclude": "No real DB/SSH integration",
+      "source": "source: skills/superseded-repair/SKILL.md",
+      "locator": "locator: lines 6-23",
+      "match": "partial",
+      "receiptId": "qr_d6e60ce43de74b4185e3f83d"
+    },
+    {
+      "query": "portable checkpoint numeric key JSON",
+      "expected": "AC-R3",
+      "mustInclude": "not a generic serializer",
+      "source": "source: skills/portable-checkpoint/SKILL.md",
+      "locator": "locator: lines 6-23",
+      "match": "all",
+      "receiptId": "qr_df29c8855f9a4612a5b8a087"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "qr_298d13e2e8bb44adaff2aed4",
+      "bundle": "qr_298d13e2e8bb44adaff2aed4.bundle.json",
+      "cite": "qr_298d13e2e8bb44adaff2aed4.cite.json",
+      "bundleSha256": "61e78a71e5f95c6b65daf862d25b743ec89a72ccadc26f2eea0e70d3a87fd073",
+      "citeSha256": "326d7add72d70d95e172b90c1a86a86ad543f239a964e2ae86114cadf322fd56",
+      "verification": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_298d13e2e8bb44adaff2aed4",
+        "byteSha256": "0673f87a181a9ef7106dd84e91a2dd5bf2e51076c6e16b13152c2efab80d1061",
+        "stateRoot": "sha256-10d5863c1cde516b792b9ef8c80febcb9171b440583e38f528eaf468c3775e6f",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      }
+    },
+    {
+      "id": "qr_d6e60ce43de74b4185e3f83d",
+      "bundle": "qr_d6e60ce43de74b4185e3f83d.bundle.json",
+      "cite": "qr_d6e60ce43de74b4185e3f83d.cite.json",
+      "bundleSha256": "61a568dc491e1c43d0bdd8faff92e7afb589c74b4315d5045b45cf27236e78e3",
+      "citeSha256": "d896001d3b71da3315b7608bc0ab7b390ba23b1d39d9847ec64cc415ebbbd8a8",
+      "verification": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_d6e60ce43de74b4185e3f83d",
+        "byteSha256": "0673f87a181a9ef7106dd84e91a2dd5bf2e51076c6e16b13152c2efab80d1061",
+        "stateRoot": "sha256-10d5863c1cde516b792b9ef8c80febcb9171b440583e38f528eaf468c3775e6f",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      }
+    },
+    {
+      "id": "qr_df29c8855f9a4612a5b8a087",
+      "bundle": "qr_df29c8855f9a4612a5b8a087.bundle.json",
+      "cite": "qr_df29c8855f9a4612a5b8a087.cite.json",
+      "bundleSha256": "764b86b69f17e590547c5c2c95ab9991e439531498c5446262a7af9e93962eb7",
+      "citeSha256": "926fb3ca4980a1e58b0353de6b431624df9f33ac3a90bfd71291dd439c3ac9d8",
+      "verification": {
+        "ok": true,
+        "version": "knolo-receipt-bundle-v1",
+        "type": "openclaw-knolo-query-v1",
+        "receiptId": "qr_df29c8855f9a4612a5b8a087",
+        "byteSha256": "0673f87a181a9ef7106dd84e91a2dd5bf2e51076c6e16b13152c2efab80d1061",
+        "stateRoot": "sha256-10d5863c1cde516b792b9ef8c80febcb9171b440583e38f528eaf468c3775e6f",
+        "principal": "box:reader",
+        "redactedCaller": false,
+        "integrity": "record-and-replay",
+        "decision": "allow"
+      }
+    }
+  ],
+  "tamperRejected": {
+    "mcp": true,
+    "receiptVerify": true,
+    "receiptCite": true,
+    "noInvalidCiteWritten": true
+  },
+  "export": {
+    "ok": true,
+    "license": "MIT",
+    "overrides": [],
+    "confirmations": [],
+    "images": [
+      {
+        "scope": "skills",
+        "sha256": "0673f87a181a9ef7106dd84e91a2dd5bf2e51076c6e16b13152c2efab80d1061",
+        "stateRoot": "sha256-10d5863c1cde516b792b9ef8c80febcb9171b440583e38f528eaf468c3775e6f",
+        "bytes": 10027,
+        "chunks": 6,
+        "path": "skills.v5"
+      }
+    ],
+    "findings": []
+  },
+  "isolation": "new user/network/pid/ipc/uts namespaces, no host home/workspace, no route, environment cleared",
+  "limitations": "Integrity and retrieval tests only; not independent acceptance or proof of the underlying claims."
+}

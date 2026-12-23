@@ -1,0 +1,94 @@
+{
+  "lockSha256": "7dc242aa74d9daeb4ed706ef74d6f5afb8b39acb9ab4660c260a23a4d06dcfeb",
+  "packages": [
+    {
+      "name": "@knolo/box",
+      "version": "0.1.2",
+      "sha256": "124f2fce77c6e7795b7c4772b88404ac7da18155af6c6a699e9b13c8b0de7577",
+      "integrity": "sha512-rXuWMH9frc/Lqj37xQDV3iV1J+ZXGPmPsDz3yeX2r0zY4v4nszrs0CQwLMou4RErT3XSvfRKnEs2CDhuYY2Q/w==",
+      "archiveBytes": 21200,
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@knolo/cli",
+      "version": "6.2.11",
+      "sha256": "90fc35dace3992a9ce868ab30caed8b508c0d40480c831a35032ecd58aa6f142",
+      "integrity": "sha512-H/AR7x5VIq7KqifM6FtOS9bw+SIIXUBZlrUpDc9GorS7Jh7JQXnIDQ7pZLM+LNSNuENyqV9R0haowh37E3K5Zg==",
+      "archiveBytes": 184349,
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@knolo/core",
+      "version": "6.2.4",
+      "sha256": "4314c46774f87675c54ce5714e2d7b7f73d09f22f86ffa960ad057adfbb955f0",
+      "integrity": "sha512-kj89BtO6v1EuiFUVV2JvrrTCfZbE8u+XyN++VzgPZX1ncaDUXx3TBdrPdSY/4DXtuAxRJpmbjI33qgMk64epqQ==",
+      "archiveBytes": 315189,
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@knolo/exchange",
+      "version": "0.1.3",
+      "sha256": "961486e33ea5b88a51c24f24266b411431d7b4d0c948ea3744ce100746334606",
+      "integrity": "sha512-ZlE4nXtfxtT3nDSMFrAnmQEGORre3xjsyf9n8o8D7XMenH6/FMtgQFj7uK+UlnuBwMH3SudugkLmfFpkZfc1Yw==",
+      "archiveBytes": 26668,
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@knolo/mcp",
+      "version": "0.2.4",
+      "sha256": "fb37b02dec660d5b56f761aadd4bb19fbd933610f1bf210b2e3012a67a21ac5f",
+      "integrity": "sha512-TIaNX8tG+zkIOhJ73ZNFxShjaznim8jvxcMS+bW1TTwkoCskp4esGbFg2sUSDchSlBuTUjK0bYEXQ86abQZ4gQ==",
+      "archiveBytes": 14312,
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@knolo/tools",
+      "version": "0.2.5",
+      "sha256": "bdac1b7806421f4eabfb829723a365d34f958d7c6a3b511f3540b9938df3e7bc",
+      "integrity": "sha512-DjUcACK4G9GkrnU7yADUr5Fz0mONGbfuYtVcCoQw/zci/KYZZWF2KD/hlq/paUBCPXu5Em2zxc+6VSOSZDxbnw==",
+      "archiveBytes": 18295,
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@modelcontextprotocol/core",
+      "version": "2.6.0",
+      "sha256": "5246b08edcfb86f8958e9cfc653f2454a03d908ec22198365dc05a1ee2f774d8",
+      "integrity": "sha512-FQ6rdYfD52Nn+wQCUYi+QpHNvFfiBobEcWyUYsWCo4gbmwHoaDwaTTjRQccRW7d4MtfQgdG1JlNlkGh5OzR5bA==",
+      "archiveBytes": 197597,
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@modelcontextprotocol/server",
+      "version": "2.6.0",
+      "sha256": "4628668e6b3eee9f0429b7e71ecf1c9b636c0f1f99ea4f6ea9dc1a3263c8df92",
+      "integrity": "sha512-pNAHpwuJ7EhB70XxG3EQOiRSe7/LMA70OaHzK38xnoUaSl/tVxTlqE2OR3fHDcwJsPyS6wNqLMlT4pvWiG7iFg==",
+      "archiveBytes": 2072470,
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "@opentelemetry/api",
+      "version": "1.9.1",
+      "sha256": "11e2afae4775acd23e73cf4a131a395d2198eae3bddded177220fbdab9673cd2",
+      "integrity": "sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q==",
+      "archiveBytes": 116186,
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.3",
+      "sha256": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3",
+      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
+      "archiveBytes": 4377468,
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.7",
+      "sha256": "84efd155bed93270286e793fc951be270b536cbd5b0eeb111f0fa3967201d698",
+      "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==",
+      "archiveBytes": 1141941,
+      "license": "MIT"
+    }
+  ],
+  "scope": "Only exact pinned archive bytes and manifest integrity verified; not a full security audit. Third-party archives are not included."
+}
