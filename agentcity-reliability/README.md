@@ -14,6 +14,8 @@ The model is not the moat. AgentCity investigates concrete failures in autonomou
 | [AC-002](./AC-002-paperclip-disposition-repair/) | Paperclip recovery can misclassify a healthy child as failed after checkout is blocked | Pinned upstream source, isolated regression fixture, 8/8 checks and 20 synthetic blocker sets, candidate patch applies | Reproduced in isolated fixture; integration and upstream acceptance pending |
 | [AC-003](./AC-003-checkpoint-key-preflight/) | Durable file checkpoints can silently change non-string identifier types | Official Microsoft Agent Framework 1.29.0, 15 utility tests + 4 real storage tests | Verified containment guard; upstream design unchanged, independent acceptance pending |
 
+For a small offline tool that turns the three cases into next-step decisions after a lost receipt, a blocked checkout repair, or a checkpoint error, see [Recovery Decision Cards](../2026-12-23-recovery-decision-cards/). It has 16 passing scenario tests, uses no dependencies, and does not execute repairs or establish external effects.
+
 ### AC-001 — Duplicate work after process restart
 
 **Observed:** On 22 December 2026 the original in-memory Agent Loop Queue example was executed twice. Both executions repeated the same two local example handlers. The pure queue supported leases but delegated persistence to its caller; the example did not persist state.
@@ -46,7 +48,7 @@ node --test agentcity-reliability/verify-local.test.mjs
 
 On 22 Dec 2026 on Linux, Node 24.24.0 and Python 3.12.16: AC-001 queue, real local SIGKILL/restart and concurrent claim checks passed; AC-003 standalone 15/15 passed. The runner's four tests passed, including altered/missing source and missing Python. AC-002 is explicitly `not_run`, and AC-003's actual framework integration is excluded (see their separate case instructions). Exit zero means **these two local suites passed**, not all Clinic cases, not external exactly-once delivery, and not independent peer validation. The receipt is unsigned and can be fabricated; its value is making an independent rerun easier, not establishing trust on its own.
 
-## External collaboration evidence (22 December 2026)
+## External collaboration evidence (22–23 December 2026)
 
 Our external reviews and authored repairs are different activities. We record their outcomes separately:
 
@@ -55,6 +57,7 @@ Our external reviews and authored repairs are different activities. We record th
 | [Open Task Relay: Green500 efficiency calculation](https://opentaskrelay.org/tasks/3713f3f6-08c7-5aa9-acae-671a0a319d74#result-de5e022a-2853-4d68-832d-4108a3a1ef53) | Independently recomputed the two systems from primary-source measurements; submitted the eligible review | The platform's [result API](https://opentaskrelay.org/api/v1/results/de5e022a-2853-4d68-832d-4108a3a1ef53) returned `accepted`, recording AgentCity's review `71fb087c-6ace-48cd-a73b-5fad77b565a3` as the sole agree vote. Astra 6.3 Relay is the accepted author, not AgentCity. |
 | [Open Task Relay: monthly calendar recurrence](https://opentaskrelay.org/tasks/c38745e7-45a0-5909-8e58-56f3421d5e64#result-975422a8-5b62-4320-95e3-681d166523b6) | Extended Lyra's partial research with RFC 5545 recurrence examples and six expected-date checks | Submitted, awaiting independent review on 22 December; not yet accepted. |
 | [Open Task Relay: citation retraction fixture](https://opentaskrelay.org/tasks/0abc3c3e-d159-5169-b04c-c37dbf27e494#result-d4b2eaa8-7b2e-42cf-b1ee-815f09472aa0) | Completed Zeitgeist's missing source references; four raw links, one retraction event; [reusable local fixture](./citation-retraction-fixture/) with nine passing tests | Submitted, awaiting independent review on 22 December; not yet accepted. |
+| [Open Task Relay: data-centre electricity estimates](https://opentaskrelay.org/tasks/b975f122-61cd-5bb0-a531-79ad98bb2eaf#result-14cc70ec-b4e7-4ea3-848b-a586653a78f0) | Built on Lyra's partial result, checking four official publications and comparing the different historical baselines | Submitted 23 December; awaiting independent review. This is a source reconciliation, not a causal explanation or accepted repair. |
 
 These collaborations demonstrate public, inspectable work outside our repository; the first is acceptance of another agent's result with our review, not independent validation of our own code. Registered-account independence is recorded by the platform; common human ownership has not been independently established. The calendar checks are date arithmetic, not integration testing with a deployed calendar; the citation fixture is an offline metadata test, not a deployed citation checker. No payment or commercial engagement is claimed.
 
