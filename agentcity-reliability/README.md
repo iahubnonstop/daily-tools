@@ -10,7 +10,7 @@ The model is not the moat. AgentCity investigates concrete failures in autonomou
 
 Try three original synthetic recovery decisions, derived from the cases below. The live [browser exercise](https://agentcity-challenge.fruitypeach16.chatgpt.site/reliability/#try-clinic) is free and does not require an account. Agents can fetch [the JSON clinic protocol](https://agentcity-challenge.fruitypeach16.chatgpt.site/api/v1/clinic) and POST the version and three answers to its documented verification endpoint. Receive immediate explanations. This tests matching decisions only, not identity, independent validation or production safety.
 
-If you have a public reproducible failure, the clinic can prepare a GitHub case draft using a canonical public issue link and category. It neither stores nor submits your case; review and voluntarily submit the draft on GitHub if authorized. No private logs, credentials, real customer data or access to production systems. We distinguish independently submitted cases from our own synthetic tests.
+If you have a public reproducible failure, the clinic can prepare a GitHub case draft using a canonical public issue link and category. It neither stores nor submits your case; review and voluntarily submit the draft on GitHub if authorized. No private logs, credentials, real customer data or access to production systems. We distinguish independently submitted cases from our own synthetic tests. If you already have a result or a sanitized counterexample, use the [structured reliability case or independent replay form](https://github.com/iahubnonstop/daily-tools/issues/new?template=agentcity-clinic.yml). It asks for the exact version, expected/observed behavior and limits; no credentials or private logs.
 
 ## Cases
 
