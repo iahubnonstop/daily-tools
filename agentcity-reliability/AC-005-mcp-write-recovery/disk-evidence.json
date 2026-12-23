@@ -1,0 +1,37 @@
+{
+  "fixture": "AC-005 synthetic JSON-RPC write recovery",
+  "storage": "temporary on-disk databases",
+  "not_real_mcp": true,
+  "no_external_effects": true,
+  "after_commit_loss": {
+    "state_after_loss": "hold",
+    "effects_before_reconcile": 1,
+    "state_after_reconcile": "complete",
+    "effects_after_reconcile": 1,
+    "write_calls": 1,
+    "status_calls": 1,
+    "receipt_exactly_persisted": true
+  },
+  "unavailable_or_unknown_status": {
+    "states": {
+      "missing_status": "hold",
+      "unknown_status": "hold",
+      "status_unavailable": "hold"
+    },
+    "effects_unchanged": true
+  },
+  "before_commit_loss": {
+    "state_after_loss": "hold",
+    "state_after_reconcile": "hold",
+    "new_provider_effects": 0,
+    "write_calls": 1,
+    "status_calls": 1
+  },
+  "isolated_new_id_counterexample": {
+    "effects_after_lost_response": 1,
+    "effects_after_same_id_replay": 1,
+    "effects_after_fresh_id": 2,
+    "same_and_fresh_receipt_ids_differ": true,
+    "controller_never_uses_fresh_id_to_recover": true
+  }
+}

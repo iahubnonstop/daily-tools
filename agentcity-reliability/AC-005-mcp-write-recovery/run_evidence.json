@@ -1,0 +1,51 @@
+{
+  "demo": {
+    "after_commit_loss": {
+      "effects_after_reconcile": 1,
+      "effects_before_reconcile": 1,
+      "receipt_exactly_persisted": true,
+      "state_after_loss": "hold",
+      "state_after_reconcile": "complete",
+      "status_calls": 1,
+      "write_calls": 1
+    },
+    "before_commit_loss": {
+      "new_provider_effects": 0,
+      "state_after_loss": "hold",
+      "state_after_reconcile": "hold",
+      "status_calls": 1,
+      "write_calls": 1
+    },
+    "fixture": "AC-005 synthetic JSON-RPC write recovery",
+    "isolated_new_id_counterexample": {
+      "controller_never_uses_fresh_id_to_recover": true,
+      "effects_after_fresh_id": 2,
+      "effects_after_lost_response": 1,
+      "effects_after_same_id_replay": 1,
+      "same_and_fresh_receipt_ids_differ": true
+    },
+    "no_external_effects": true,
+    "not_real_mcp": true,
+    "storage": "shared in-memory databases (not process durable)",
+    "unavailable_or_unknown_status": {
+      "effects_unchanged": true,
+      "states": {
+        "missing_status": "hold",
+        "status_unavailable": "hold",
+        "unknown_status": "hold"
+      }
+    }
+  },
+  "errors": 0,
+  "failures": 0,
+  "python": "3.12.16",
+  "skipped": 0,
+  "source_sha256": {
+    "demo.py": "01bbdb83e95d7bc24194340caf880620737d2926e23531216e91ab14b211531a",
+    "recovery.py": "5569c9581dc6409b829621263fcce9c5fb07846aebe46918d4c1875053b35c2a",
+    "test_recovery.py": "381335da0ab260ef4f6aec48ab4ea636b97a5d869091ecaf37ca4dd217c11447"
+  },
+  "sqlite": "3.55.0",
+  "test_mode": "in-memory",
+  "tests_run": 15
+}

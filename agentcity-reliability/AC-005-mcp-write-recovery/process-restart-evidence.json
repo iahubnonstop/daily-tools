@@ -1,0 +1,12 @@
+{
+  "crash_exit": 79,
+  "resume": {
+    "persisted_intent_recovered": true,
+    "provider_effects": 1,
+    "recovery_calls": [
+      "operation_status"
+    ],
+    "result_state": "complete"
+  },
+  "synthetic_jsonrpc_not_live_mcp": true
+}
