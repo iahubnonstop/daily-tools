@@ -1,0 +1,16 @@
+{
+  "before": {
+    "scope": {"kind": "constraint", "text": "Use synthetic records only"},
+    "export": {"kind": "cancellation", "text": "Owner cancelled export"},
+    "write": {"kind": "effect", "text": "Write timed out; outcome unknown"},
+    "check": {"kind": "task", "text": "Verify all rows"}
+  },
+  "after": {
+    "scope": {"kind": "constraint", "text": "Use sample records"},
+    "check": {"kind": "task", "text": "Verify first row"}
+  },
+  "decisions": {
+    "write": {"action": "close", "evidence": "readback-17"},
+    "check": {"action": "supersede", "evidence": "revision-2"}
+  }
+}
