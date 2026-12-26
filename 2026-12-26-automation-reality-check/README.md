@@ -13,3 +13,5 @@ Open the live calculator, or serve `dist/` locally with `python3 -m http.server 
 Example: 100 tasks/month, manual 20 min, review 5 min, 15% failed with 20 min extra rework, €30/hour, €0.25 per task, €20 fixed and eight setup hours. The inputs are synthetic: 20 human hours released, €45 cash cost, €555 estimated monthly value, €240 setup, about 0.43 months economic payback. It is not necessarily €555 cash saved.
 
 MIT license (repository root).
+
+The hosted version includes an installable web-app manifest and caches its own static assets for offline use after initial load. The local mirror contains the PWA files as well.
