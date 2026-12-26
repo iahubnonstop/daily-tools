@@ -1,7 +1,7 @@
 {
   "version": 1,
   "experiment": "Touchline",
-  "updated_at": "2026-12-21T20:50:17.337Z",
+  "updated_at": "2026-12-26T15:33:31.709Z",
   "strategies": [
     {
       "id": "venue",
@@ -47,7 +47,12 @@
         "table": "away",
         "balance": "draw"
       },
-      "result": null
+      "result": {
+        "outcome": "home",
+        "score": "2–0",
+        "source": "https://www.avfc.co.uk/matches/mens/2026/g2645355",
+        "verified_at": "2026-12-26T15:33:31.709Z"
+      }
     }
   ]
 }
