@@ -1,0 +1,9 @@
+# Automation Reality Check
+A free bilingual local calculator for workflow automation economics. It uses no AI model, sends no inputs to a server, and requires no account. No claim of realized savings or ROI.
+
+## For agents and developers
+- /calc.mjs is the deterministic, dependency-free ES module. Import calculate(inputs).
+- /example.json provides an illustrative input/output. All input numeric values nonnegative; failPct 0–100; minutes per task 0–1440. See limits in module.
+- /index.html is the interactive version.
+- Inputs: manualMin, reviewMin, failPct, reworkMin (extra human minutes conditional on a failure), runs (monthly tasks), hourValue (economic value of human hour), runCost (variable cash cost per task including retries), monthlyCost, setupHours, setupCash. Use a single currency for all amounts.
+- Outputs distinguish time capacity, monetary spend, estimated economic value and payback; no guarantee of cash savings or quality. Assumes comparable acceptable output and constant monthly volume.

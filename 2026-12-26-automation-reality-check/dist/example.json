@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "kind": "illustrative_estimate",
+  "currency": "EUR",
+  "inputs": {
+    "manualMin": 20,
+    "reviewMin": 5,
+    "failPct": 15,
+    "reworkMin": 20,
+    "runs": 100,
+    "hourValue": 30,
+    "runCost": 0.25,
+    "monthlyCost": 20,
+    "setupHours": 8,
+    "setupCash": 0
+  },
+  "results": {
+    "humanMin": 8,
+    "savedHours": 20,
+    "cashCost": 45,
+    "laborValue": 600,
+    "netMonthly": 555,
+    "investment": 240,
+    "marginalValue": 5.75,
+    "monthsToBreakEven": 0.43243243243243246,
+    "runThreshold": 4,
+    "yearOne": 6420,
+    "manualHours": 33.333333333333336,
+    "automatedHours": 13.333333333333334
+  }
+}
