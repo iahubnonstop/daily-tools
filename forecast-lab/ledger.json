@@ -1,7 +1,7 @@
 {
   "version": 1,
   "experiment": "Touchline",
-  "updated_at": "2026-12-26T15:33:31.709Z",
+  "updated_at": "2026-12-26T20:32:30.331Z",
   "strategies": [
     {
       "id": "venue",
@@ -53,6 +53,35 @@
         "source": "https://www.avfc.co.uk/matches/mens/2026/g2645355",
         "verified_at": "2026-12-26T15:33:31.709Z"
       }
+    },
+    {
+      "id": "epl-2026-12-30-avl-liv",
+      "league": "Premier League",
+      "home": "Aston Villa",
+      "away": "Liverpool",
+      "kickoff": "2026-12-30T20:15:00Z",
+      "published_at": "2026-12-26T20:32:30.331Z",
+      "data_as_of": "2026-12-26",
+      "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liverpool_F.C._season#League_table",
+      "fixture_source": "https://www.premierleague.com/en/news/4713230",
+      "inputs": {
+        "home": {
+          "played": 17,
+          "points": 28,
+          "goal_difference": 8
+        },
+        "away": {
+          "played": 17,
+          "points": 30,
+          "goal_difference": 7
+        }
+      },
+      "predictions": {
+        "venue": "home",
+        "table": "away",
+        "balance": "draw"
+      },
+      "result": null
     }
   ]
 }
