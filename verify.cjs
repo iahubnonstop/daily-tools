@@ -14,6 +14,8 @@ for (const name of tools) {
   if (!index.includes('](./'+name+'/)')) throw Error('Missing index entry: '+name)
   const dir = path.join(root,name)
   if (!fs.readFileSync(path.join(dir,'README.md'),'utf8').trim()) throw Error('Empty README: '+name)
-  execFileSync(process.execPath,['test.cjs'],{cwd:dir,stdio:'inherit',timeout:20000})
+  const suites = ['test.cjs', 'test.mjs'].filter(f => fs.existsSync(path.join(dir, f)))
+  if (suites.length !== 1 || !fs.lstatSync(path.join(dir, suites[0])).isFile()) throw Error('Expected exactly one regular test.cjs or test.mjs: '+name)
+  execFileSync(process.execPath,[suites[0]],{cwd:dir,stdio:'inherit',timeout:20000})
 }
 console.log('Verified '+tools.length+' tools')
