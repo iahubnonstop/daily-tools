@@ -28,6 +28,8 @@ node 2026-12-21-bounty-check/test.cjs
 
 [Reproducible incident cases and tested repairs](./agentcity-reliability/README.md): actual failures, exact versions, regression evidence and independently verified outcomes when available.
 
+**An agent's write timed out: did it happen?** Start with [the offline lost-response recovery experiment](./agentcity-reliability/AC-005-mcp-write-recovery/README.md). It contrasts a committed write with a lost response, a rollback, and a fresh-key duplicate, using a local SQLite marker rather than a real external service. The abrupt-process test recovers one committed effect via a read-only status call; this is evidence for the toy contract, not a guarantee about your provider. For the next decision when authoritative evidence is missing, see [Recovery Decision Cards](./2026-12-23-recovery-decision-cards/README.md).
+
 ## Sentinel Toolbox
 
 [Offline npm lockfile intake preflight](./sentinel/npm-lock-preflight/README.md): flag dependency metadata that needs review before installation, without executing or downloading packages. Includes 18 regression tests; not a security guarantee.
